@@ -12,6 +12,11 @@ Optional:
         - key_name (required)
         - key_vault_id (required)
         - key_version (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -24,6 +29,12 @@ EOT
       key_name     = string
       key_vault_id = string
       key_version  = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
